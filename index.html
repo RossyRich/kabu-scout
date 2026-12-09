@@ -344,7 +344,7 @@
   }
 
   // 100株の必要額チップ。資金（BUDGET）を超える銘柄は警告色にする
-  const BUDGET = 300000;
+  const BUDGET = 1000000;   // 資金30万円×信用約3.3倍
   function lotChip(day, code) {
     const pr = day.prices && day.prices[code];
     if (!code || !pr || !pr.close) return '';
@@ -353,7 +353,7 @@
     const yen = px * 100;
     const over = yen > BUDGET;
     return '<span class="tag lot' + (over ? ' over' : '') + '" title="前日終値×100株。寄り値で変わります">' +
-      '100株 約' + (yen / 10000).toFixed(1) + '万円' + (over ? '（資金超え）' : '') + '</span>';
+      '100株 約' + (yen / 10000).toFixed(1) + '万円' + (over ? '（建て枠超え）' : '') + '</span>';
   }
 
   function itemMatches(item) {
